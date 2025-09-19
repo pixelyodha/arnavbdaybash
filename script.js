@@ -1,13 +1,41 @@
 // ----- Preloader Logic -----
 window.addEventListener('load', () => {
   const preloader = document.getElementById('preloader');
-  setTimeout(() => { // Add a small delay for a smoother effect
-    preloader.classList.add('hidden');
-  }, 1000);
+  setTimeout(() => { preloader.classList.add('hidden'); }, 400);
 });
 
+// ----- NEW: Robo Theme Toggle Logic -----
+const themeBtn = document.getElementById('theme-btn');
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('robo-theme');
+});
 
-// ----- Confetti Animation -----
+// ----- Background Music Logic -----
+const music = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-btn');
+let isPlaying = false;
+music.volume = 0.2;
+
+function toggleMusic() {
+  if (isPlaying) {
+    music.pause();
+    musicBtn.textContent = '🔇';
+  } else {
+    music.play().catch(e => console.log("Autoplay was prevented."));
+    musicBtn.textContent = '🎵';
+  }
+  isPlaying = !isPlaying;
+}
+musicBtn.addEventListener('click', toggleMusic);
+document.body.addEventListener('click', () => {
+  if (!isPlaying) {
+    music.play().then(() => {
+      isPlaying = true;
+      musicBtn.textContent = '🎵';
+    }).catch(() => {});
+  }
+}, { once: true });
+
 // ----- Confetti Animation -----
 const canvas = document.getElementById('confetti');
 const ctx = canvas.getContext('2d');
@@ -77,43 +105,70 @@ makeBalloons();
 
 // ----- Firebase Setup -----
 const firebaseConfig = {
-  apiKey: "PASTE-YOUR-API-KEY-HERE",
-  authDomain: "PASTE-YOUR-AUTHDOMAIN-HERE",
-  projectId: "PASTE-YOUR-PROJECTID-HERE",
-  storageBucket: "PASTE-YOUR-STORAGEBUCKET-HERE",
-  messagingSenderId: "PASTE-YOUR-MESSAGINGSENDERID-HERE",
-  appId: "PASTE-YOUR-APPID-HERE"
+  apiKey: "AIzaSyB8aZDvHthUikdoJr2n-_QCXN3P3Ae0q-0",
+  authDomain: "mychatty-95cdf.firebaseapp.com",
+  databaseURL: "https://mychatty-95cdf-default-rtdb.firebaseio.com",
+  projectId: "mychatty-95cdf",
+  storageBucket: "mychatty-95cdf.firebasestorage.app",
+  messagingSenderId: "356880043016",
+  appId: "1:356880043016:web:2b8fffea05f0c5c8bb95bd",
+  measurementId: "G-SDQ4YS5F3J"
 };
-// 1. Go to https://console.firebase.google.com/
-// 2. Create a project
-// 3. Add a web app, copy config above!
-
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// ----- RSVP Form Logic -----
-document.getElementById('rsvp-form').addEventListener('submit', async function(e){
+// ----- RSVP Form Logic (Updated) -----
+document.getElementById('rsvp-form').addEventListener('submit', async function(e) {
   e.preventDefault();
-  let name = document.getElementById('name').value.trim();
-  let phone = document.getElementById('phone').value.trim();
-  let msg = document.getElementById('msg').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const song = document.getElementById('song').value.trim(); // Get song request
+  const msg = document.getElementById('msg').value.trim();
 
-  if(name.length<2 || phone.length<6){
+  if (name.length < 2 || phone.length < 6) {
     document.getElementById('status').textContent = "Please fill in your details!";
     return;
   }
 
   document.getElementById('status').textContent = "Sending...";
   try {
-    await db.collection('rsvp').add({
+    const rsvpData = {
       name: name,
       phone: phone,
       msg: msg,
-      time: new Date().toISOString()
-    });
+      time: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    // Only add song request if it's not empty
+    if (song) {
+      rsvpData.songRequest = song;
+    }
+    
+    await db.collection('rsvp').add(rsvpData);
+
     document.getElementById('status').textContent = "🎊 RSVP Received! See you at the party!";
     document.getElementById('rsvp-form').reset();
-  } catch(err){
+  } catch (err) {
+    console.error("Firebase write error:", err);
     document.getElementById('status').textContent = "Error! Please try again.";
   }
+});
+
+// ----- "Who's Coming?" Live Guest List Logic (No changes needed) -----
+const guestList = document.getElementById('guest-list');
+const noGuestsMessage = document.getElementById('no-guests-yet');
+db.collection('rsvp').orderBy('time', 'asc').onSnapshot(snapshot => {
+  guestList.innerHTML = '';
+  if (snapshot.empty) {
+    noGuestsMessage.style.display = 'block';
+  } else {
+    noGuestsMessage.style.display = 'none';
+    snapshot.forEach(doc => {
+      const guest = doc.data();
+      const li = document.createElement('li');
+      li.textContent = guest.name;
+      guestList.appendChild(li);
+    });
+  }
+}, err => {
+  console.error("Error fetching guest list: ", err);
 });
