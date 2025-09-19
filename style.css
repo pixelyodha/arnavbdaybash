@@ -233,3 +233,169 @@ input:focus {
     background: linear-gradient(90deg,#ff6f91 40%,#ffe985 100%);
   }
 }
+/* --- APPEND THESE STYLES TO YOUR style.css FILE --- */
+
+/* Music Control Button */
+#music-control {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+}
+
+#music-btn {
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s, background 0.2s;
+}
+
+#music-btn:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* "Who's Coming?" Section */
+#whos-coming {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #ffe985;
+}
+
+#whos-coming h2 {
+  color: #ff6f91;
+  font-size: 1.8em;
+  margin-bottom: 20px;
+}
+
+#guest-list {
+  list-style: none;
+  padding: 0;
+  max-height: 240px; /* Limit height and make it scrollable */
+  overflow-y: auto;
+}
+
+#guest-list li {
+  background: #fff8f0;
+  color: #333;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#no-guests-yet {
+  color: #555;
+  font-style: italic;
+}
+/* Container for control buttons */
+#controls-container {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+  display: flex;
+  gap: 10px;
+}
+
+#music-btn, #theme-btn {
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s, background 0.2s;
+}
+
+#music-btn:hover, #theme-btn:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* --- ROBO THEME STYLES --- */
+body.robo-theme {
+  background: #1a1a2e;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+body.robo-theme .container {
+  background: rgba(22, 22, 39, 0.85);
+  border: 1px solid #00d1ff;
+  box-shadow: 0 0 25px rgba(0, 209, 255, 0.3);
+}
+
+body.robo-theme .animated-h1,
+body.robo-theme #whos-coming h2 {
+  color: #00d1ff;
+  text-shadow: 0 0 8px #00d1ff;
+  animation: glitch 1s infinite;
+}
+
+body.robo-theme .animated-p,
+body.robo-theme .animated-p span {
+  color: #e0e0e0;
+}
+
+body.robo-theme .cake {
+  filter: hue-rotate(180deg) brightness(1.2); /* Change cake color */
+}
+
+body.robo-theme input {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  color: #e0e0e0;
+}
+
+body.robo-theme input::placeholder {
+  color: #537895;
+}
+
+body.robo-theme input:focus {
+  background: #1a1a2e;
+  box-shadow: 0 0 15px #00d1ff55;
+}
+
+body.robo-theme .rsvp-btn {
+  background: linear-gradient(90deg, #e94560 0%, #0f3460 100%);
+  color: #ffffff;
+}
+
+body.robo-theme #status {
+  color: #e94560;
+}
+
+body.robo-theme #guest-list li {
+  background: #16213e;
+  color: #00d1ff;
+  border: 1px solid #0f3460;
+}
+
+/* Glitch animation for Robo Theme */
+@keyframes glitch {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 3px); }
+  40% { transform: translate(-3px, -3px); }
+  60% { transform: translate(3px, 3px); }
+  80% { transform: translate(3px, -3px); }
+}
